@@ -1155,57 +1155,6 @@
 
         renderTables();
         populateCalcItems(0);
-
-        // ==================== MODE PRATINJAU TAMPILAN HP ====================
-        const toggleMobilePreviewBtn = document.getElementById('toggle-mobile-preview-btn');
-        const toggleMobilePreviewLabel = document.getElementById('toggle-mobile-preview-label');
-        const mobilePreviewOverlay = document.getElementById('mobile-preview-overlay');
-        const mobilePreviewIframe = document.getElementById('mobile-preview-iframe');
-        const phoneClock = document.getElementById('phone-clock');
-        let isMobilePreviewOpen = false;
-
-        function updatePhoneClock() {
-            const now = new Date();
-            const hh = String(now.getHours()).padStart(2, '0');
-            const mm = String(now.getMinutes()).padStart(2, '0');
-            if (phoneClock) phoneClock.textContent = `${hh}:${mm}`;
-        }
-
-        function setMobilePreview(open) {
-            isMobilePreviewOpen = open;
-            if (open) {
-                updatePhoneClock();
-                const clonedDoc = document.documentElement.cloneNode(true);
-                const innerBtn = clonedDoc.querySelector('#toggle-mobile-preview-btn');
-                const innerOverlay = clonedDoc.querySelector('#mobile-preview-overlay');
-                if (innerBtn) innerBtn.remove();
-                if (innerOverlay) innerOverlay.remove();
-
-                mobilePreviewIframe.srcdoc = '<!DOCTYPE html>\n' + clonedDoc.outerHTML;
-                mobilePreviewOverlay.classList.remove('hidden');
-                document.body.classList.add('overflow-hidden');
-                toggleMobilePreviewLabel.textContent = 'Tampilan Penuh';
-                toggleMobilePreviewBtn.querySelector('i').className = 'fa-solid fa-desktop text-gold-light text-sm';
-            } else {
-                mobilePreviewOverlay.classList.add('hidden');
-                document.body.classList.remove('overflow-hidden');
-                toggleMobilePreviewLabel.textContent = 'Pratinjau HP';
-                toggleMobilePreviewBtn.querySelector('i').className = 'fa-solid fa-mobile-screen-button text-gold-light text-sm';
-            }
-        }
-
-        if (toggleMobilePreviewBtn) {
-            toggleMobilePreviewBtn.addEventListener('click', () => setMobilePreview(!isMobilePreviewOpen));
-        }
-
-        if (mobilePreviewOverlay) {
-            mobilePreviewOverlay.addEventListener('click', (e) => {
-                if (e.target === mobilePreviewOverlay) setMobilePreview(false);
-            });
-        }
-        document.addEventListener('keydown', (e) => {
-            if (e.key === 'Escape' && isMobilePreviewOpen) setMobilePreview(false);
-        });
     </script>
 </body>
 </html>
