@@ -914,52 +914,7 @@
         <i class="fa-brands fa-whatsapp text-xl text-gold-light group-hover:text-navy"></i>
         <span>Konsultasi Gratis</span>
     </a>
-
-    <!-- ==================== 9. TOMBOL TOGGLE PRATINJAU HP (KIRI BAWAH) ==================== -->
-    <button id="toggle-mobile-preview-btn" type="button"
-            class="hidden sm:inline-flex fixed bottom-6 left-6 z-50 items-center gap-2.5 bg-navy hover:bg-navy-soft text-white border border-gold/50 px-5 py-3 rounded-full shadow-xl text-xs font-bold tracking-wider uppercase transition duration-300 hover:-translate-y-0.5">
-        <i class="fa-solid fa-mobile-screen-button text-gold-light text-sm"></i>
-        <span id="toggle-mobile-preview-label">Pratinjau HP</span>
-    </button>
-
-    <!-- ==================== 10. OVERLAY BINGKAI SMARTPHONE REALISTIS (390px) ==================== -->
-    <div id="mobile-preview-overlay"
-         class="fixed inset-0 z-40 hidden bg-slate-950/90 backdrop-blur-md flex flex-col items-center justify-center p-4 sm:p-6">
-        <div class="mb-3 text-center">
-            <p class="text-[11px] font-semibold tracking-[0.22em] uppercase text-gold-light">
-                Mode Pratinjau Mobile &bull; 390 &times; 844 px
-            </p>
-        </div>
-
-        <div class="relative w-[390px] max-w-full h-[min(84vh,800px)] bg-slate-900 rounded-[48px] p-[12px] shadow-[0_30px_90px_rgba(0,0,0,0.75)] border-[3px] border-slate-700/80 ring-1 ring-white/10 flex flex-col">
-            <span class="hidden sm:block absolute -left-[6px] top-28 w-[3px] h-10 bg-slate-700 rounded-l"></span>
-            <span class="hidden sm:block absolute -left-[6px] top-44 w-[3px] h-12 bg-slate-700 rounded-l"></span>
-            <span class="hidden sm:block absolute -right-[6px] top-36 w-[3px] h-16 bg-slate-700 rounded-r"></span>
-
-            <div class="relative flex-1 bg-ivory rounded-[36px] overflow-hidden flex flex-col">
-                <div class="h-11 bg-navy text-white px-6 flex items-center justify-between text-[11px] font-semibold select-none flex-shrink-0 relative z-10">
-                    <span id="phone-clock" class="tabular-nums">10:00</span>
-                    <div class="absolute left-1/2 -translate-x-1/2 top-2 w-24 h-6 bg-black rounded-full flex items-center justify-end pr-2.5">
-                        <span class="w-2 h-2 rounded-full bg-slate-800 border border-slate-700"></span>
-                    </div>
-                    <div class="flex items-center gap-1.5 text-[10px]">
-                        <i class="fa-solid fa-signal"></i>
-                        <i class="fa-solid fa-wifi"></i>
-                        <i class="fa-solid fa-battery-full text-xs"></i>
-                    </div>
-                </div>
-
-                <iframe id="mobile-preview-iframe"
-                        title="Pratinjau Tampilan HP Kilat Emas"
-                        class="w-full flex-1 border-0 bg-ivory"></iframe>
-
-                <div class="h-5 bg-navy flex items-center justify-center flex-shrink-0">
-                    <span class="w-28 h-1 bg-white/40 rounded-full"></span>
-                </div>
-            </div>
-        </div>
-    </div>
-
+    
     <!-- ==================== JAVASCRIPT ==================== -->
     <script>
         const STORAGE_KEY = 'kilat_emas_prices_v3';
